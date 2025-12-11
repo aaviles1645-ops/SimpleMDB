@@ -25,7 +25,7 @@ public class DefaultMovieService : IMovieService
         {
             return new Result<PagedResult<Movie>>(
                 new Exception("Page size must be >= 1."),
-                (int)HttpStatusCode.BadRequest  
+                (int)HttpStatusCode.BadRequest
             );
         }
         var pagedResult = await movieRepository.ReadMovies(page, size);
